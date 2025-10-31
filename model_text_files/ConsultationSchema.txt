@@ -1,0 +1,15 @@
+const mongoose = require('mongoose');
+
+const consultationSchema = mongoose.Schema({
+    consultationId: {type: String, required: true, unique: true},
+    doctorId: {type: Number, required: true},
+    patientId: {type: Number, required: true},
+    notes: {type: String, required: true},
+    prescription: {type: String, required: true},
+    appointmentId: [{
+        type: mongoose.Schema.Types.ObjectId,
+        ref : 'Appointment'
+    }]
+})
+
+module.exports = mongoose.model('Consultation', consultationSchema, 'Consultations');
